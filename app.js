@@ -79,7 +79,7 @@ mergeI18n();
 let I18N_LOADING = null;
 function loadI18n() {
   if (window.ALO_I18N) { mergeI18n(); return Promise.resolve(); }
-  return I18N_LOADING || (I18N_LOADING = new Promise((ok) => { const s = document.createElement("script"); s.src = "i18n.js?v=20261213a"; s.onload = () => { mergeI18n(); ok(); }; s.onerror = () => ok(); document.head.appendChild(s); }));
+  return I18N_LOADING || (I18N_LOADING = new Promise((ok) => { const s = document.createElement("script"); s.src = "i18n.js?v=20261213b"; s.onload = () => { mergeI18n(); ok(); }; s.onerror = () => ok(); document.head.appendChild(s); }));
 }
 function getLang() { try { const l = localStorage.getItem("alo-lang"); return ["fr", "kr", "en"].includes(l) ? l : "fr"; } catch { return "fr"; } }
 function setLang(l) { try { localStorage.setItem("alo-lang", l); } catch {} }
@@ -570,6 +570,20 @@ const FEATURES = {
   assistant:          { name: "Assistant ALO", live: false, pitch: "Posez vos questions sur vos recrutements." },
 };
 const BASE_FEATURES = ["overview", "jobs", "pipeline", "screening_basic"];
+// The 8 steps of a talent's path (the « briques »). Status is what works on alo.ht today: never mark a step « Disponible » before it is.
+const LIFECYCLE = [
+  ["Découvrir", "ok", "Offres consultables sans compte, recherche, talents qui acceptent d’être vus."],
+  ["Vérifier", "soon", "Vérification de l’identité et des qualifications."],
+  ["Embaucher", "ok", "Offres, candidatures, entretiens, grilles d’évaluation, rôles d’équipe et approbations."],
+  ["Intégrer", "ok", "Documents et tâches ouverts dès l’embauche confirmée, sans rien ressaisir."],
+  ["Gérer", "soon", "Dossier du salarié et suivi au quotidien."],
+  ["Payer", "soon", "La paie, ou le branchement de votre logiciel de paie."],
+  ["Développer", "soon", "Compétences, évaluations suivies, formation et promotion interne."],
+  ["Partir", "soon", "Un départ qui ferme les accès et laisse au salarié son dossier."],
+];
+function lifecycleHtml() {
+  return `<ol class="lc">${LIFECYCLE.map(([n, st, d], i) => `<li class="lc-${st}"><span class="lc-n">${String(i + 1).padStart(2, "0")}</span><div><b>${t(n)}</b> ${st === "ok" ? `<span class="lc-on">${t("Disponible")}</span>` : `<span class="soon">${t("Bientôt")}</span>`}<p>${t(d)}</p></div></li>`).join("")}</ol>`;
+}
 // Mirror of the database table feature_entitlements (proposed, subject to approval).
 const DEFAULT_ENTITLEMENTS = {
   essential:     { inclus: ["job_builder"], option: ["assessments", "campaigns", "employment_intel"] },

@@ -2763,3 +2763,13 @@ b .unit { font-size: .45em; font-weight: 700; margin-left: 5px; letter-spacing: 
   .ew-share { flex-direction: column; }
   .ew-reps li { flex-direction: column; align-items: flex-start; }
 }
+
+/* The 8 steps (briques): status as plain text, no icons */
+.lc { list-style: none; padding: 0; margin: 20px auto 12px; max-width: 860px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; text-align: left; }
+.lc li { display: flex; gap: 14px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.lc li.lc-soon { background: var(--soft); }
+.lc-n { font-weight: 800; color: var(--muted); font-size: 14px; min-width: 22px; padding-top: 2px; }
+.lc b { color: var(--navy); font-size: 16px; }
+.lc p { margin: 4px 0 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.lc-on { font-size: 12px; font-weight: 700; color: #086B4D; margin-left: 6px; }
+@media (max-width: 760px) { .lc { grid-template-columns: 1fr; } }
