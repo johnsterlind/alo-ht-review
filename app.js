@@ -79,7 +79,7 @@ mergeI18n();
 let I18N_LOADING = null;
 function loadI18n() {
   if (window.ALO_I18N) { mergeI18n(); return Promise.resolve(); }
-  return I18N_LOADING || (I18N_LOADING = new Promise((ok) => { const s = document.createElement("script"); s.src = "i18n.js?v=20261213n"; s.onload = () => { mergeI18n(); ok(); }; s.onerror = () => ok(); document.head.appendChild(s); }));
+  return I18N_LOADING || (I18N_LOADING = new Promise((ok) => { const s = document.createElement("script"); s.src = "i18n.js?v=20261213r"; s.onload = () => { mergeI18n(); ok(); }; s.onerror = () => ok(); document.head.appendChild(s); }));
 }
 function getLang() { try { const l = localStorage.getItem("alo-lang"); return ["fr", "kr", "en"].includes(l) ? l : "fr"; } catch { return "fr"; } }
 function setLang(l) { try { localStorage.setItem("alo-lang", l); } catch {} }
@@ -567,6 +567,9 @@ const FEATURES = {
   departments:        { name: "Gestion par département et par projet", live: false, pitch: "Organisez vos recrutements par département ou par projet." },
   campaigns:          { name: "Campagnes de recrutement ciblées", live: false, pitch: "Touchez les professionnels qui correspondent à vos besoins." },
   employment_intel:   { name: "Données sur l’emploi", live: false, pitch: "Repères sur le marché de l’emploi en Haïti." },
+  personnel:          { name: "Gestion du personnel", live: true, pitch: "Dossiers, évaluations, formations et départs, dans la suite de l’embauche." },
+  paie:               { name: "Préparation de la paie", live: true, pitch: "Estimez la paie du mois et exportez-la pour votre logiciel de paie." },
+  entites:            { name: "Unités et entités", live: true, pitch: "Organisez vos directions, projets ou entités publiques : chacun voit son personnel." },
   assistant:          { name: "Assistant ALO", live: false, pitch: "Posez vos questions sur vos recrutements." },
 };
 const BASE_FEATURES = ["overview", "jobs", "pipeline", "screening_basic"];
@@ -576,13 +579,13 @@ const LIFECYCLE = [
   ["Vérifier", window.ALO_CONFIG && window.ALO_CONFIG.VERIFICATION ? "ok" : "soon", "Vérification de l’identité et des qualifications, avec la méthode et la date."],
   ["Embaucher", "ok", "Offres, candidatures, entretiens, grilles d’évaluation, rôles d’équipe et approbations."],
   ["Intégrer", "ok", "Documents et tâches ouverts dès l’embauche confirmée, sans rien ressaisir."],
-  ["Gérer", "soon", "Dossier du salarié et suivi au quotidien."],
-  ["Payer", "soon", "La paie, ou le branchement de votre logiciel de paie."],
-  ["Développer", "soon", "Compétences, évaluations suivies, formation et promotion interne."],
-  ["Partir", "soon", "Un départ qui ferme les accès et laisse au salarié son dossier."],
+  ["Gérer", "pilot", "Dossier de chaque personne : poste, unité, documents, mouvements et historique."],
+  ["Payer", "pilot", "Préparation de la paie du mois et export pour votre logiciel de paie. Aucun paiement par alo.ht."],
+  ["Développer", "pilot", "Évaluations, formations, compétences et mobilité interne."],
+  ["Partir", "pilot", "Liste de départ, fermeture des accès, certificat de travail ; le dossier est conservé."],
 ];
 function lifecycleHtml() {
-  return `<ol class="lc">${LIFECYCLE.map(([n, st, d], i) => `<li class="lc-${st}"><span class="lc-n">${String(i + 1).padStart(2, "0")}</span><div><b>${t(n)}</b> ${st === "ok" ? `<span class="lc-on">${t("Disponible")}</span>` : `<span class="soon">${t("Bientôt")}</span>`}<p>${t(d)}</p></div></li>`).join("")}</ol>`;
+  return `<ol class="lc">${LIFECYCLE.map(([n, st, d], i) => `<li class="lc-${st}"><span class="lc-n">${String(i + 1).padStart(2, "0")}</span><div><b>${t(n)}</b> ${st === "ok" ? `<span class="lc-on">${t("Disponible")}</span>` : st === "pilot" ? `<span class="lc-on">${t("En pilote")}</span>` : `<span class="soon">${t("Bientôt")}</span>`}<p>${t(d)}</p></div></li>`).join("")}</ol>`;
 }
 // Mirror of the database table feature_entitlements (proposed, subject to approval).
 const DEFAULT_ENTITLEMENTS = {

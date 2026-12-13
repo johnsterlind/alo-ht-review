@@ -50,7 +50,7 @@ async function load() {
     return;
   }
   await loadCatalog();
-  if (DEMO) { demo(); return route(); }
+  if (DEMO) { demo(); await loadRH(); return route(); }
   try {
     await loadEntitlementMap();
     try { await rpc("claim_invites"); } catch {}
@@ -94,17 +94,19 @@ async function refresh() {
   [REQUESTS, ONBOARD, PEOPLE] = await Promise.all([opt("recruitment_requests_list", "les demandes de recrutement"), opt("onboarding_list", "les intégrations"), opt("team_people")]);
   REQUESTS = REQUESTS || []; ONBOARD = ONBOARD || []; PEOPLE = PEOPLE || [];
   CO_SETTINGS = (await safe(rpc("checkout_settings"), {})) || {};
+  await loadRH();
 }
 
 // ---------- Routing (#accueil, #offres, #offre-12-candidatures …) ----------
 const NAV = [
   ["accueil", "Tableau de bord", "overview"], ["offres", "Mes offres", "jobs"], ["demandes", "Demandes de recrutement", "approvals"], ["candidatures", "Candidatures", "pipeline"],
   ["entretiens", "Entretiens", "interviews"], ["evaluations", "Évaluations", "evaluation_matrix"], ["statistiques", "Statistiques", "analytics"],
-  ["talents", "Talents", "talent_discovery"], ["integration", "Intégration", null], ["equipe", "Équipe", "team", ["proprietaire"]], ["forfait", "Mon forfait", null, ["proprietaire", "recruteur"]], ["achats", "Achats et factures", null, ["proprietaire"]],
+  ["talents", "Talents", "talent_discovery"], ["integration", "Intégration", null], ["personnel", "Personnel", "personnel"], ["paie", "Paie", "paie", ["proprietaire"]], ["organisation", "Organisation", "personnel"], ["equipe", "Équipe", "team", ["proprietaire"]], ["forfait", "Mon forfait", null, ["proprietaire", "recruteur"]], ["achats", "Achats et factures", null, ["proprietaire"]],
 ];
 const WS_TABS = [["apercu", "Vue d’ensemble", "jobs"], ["candidatures", "Candidatures", "pipeline"], ["comparer", "Comparer", "comparison"],
   ["entretiens", "Entretiens", "interviews"], ["evaluations", "Évaluations", "evaluation_matrix"], ["rapports", "Rapports", null], ["integration", "Intégration", null], ["historique", "Historique", null]];
-function hash() { const h = location.hash.slice(1) || "accueil"; const m = h.match(/^offre-(\d+)(?:-(\w+))?$/); return m ? { page: "offre", id: +m[1], tab: m[2] || "apercu" } : { page: h }; }
+function hash() { const h = location.hash.slice(1) || "accueil"; const m = h.match(/^offre-(\d+)(?:-(\w+))?$/), p = h.match(/^employe-(\d+)(?:-(\w+))?$/);
+  return m ? { page: "offre", id: +m[1], tab: m[2] || "apercu" } : p ? { page: "employe", id: +p[1], tab: p[2] || "fiche" } : { page: h }; }
 function go(h) { if (location.hash.slice(1) === h) route(); else location.hash = h; }
 window.addEventListener("hashchange", () => { OPEN = null; route(); scrollTo(0, 0); });
 async function route() {
@@ -119,6 +121,9 @@ async function route() {
     if (j && ["historique", "rapports"].includes(r.tab) && HISTORY[j.id] === undefined) await loadHistory(j.id);
     if (j && r.tab === "rapports" && has("reports") && REPORTS[j.id] === undefined) await loadReports(j.id);
   }
+  if (r.page === "employe" && EMPD[r.id] === undefined) { draw(); await loadEmployee(r.id); }
+  if (r.page === "paie" && has("paie") && !DEMO && !PAYRUNS.length) { await loadSalaryRules(); try { PAYRUNS = (await rpc("pay_runs_list")) || []; } catch {} }
+  if (r.page === "paie" && DEMO) await loadSalaryRules();
   if (r.page === "talents") { const j = liveJobs()[0]; if (j && has("talent_discovery")) await loadTalents(j.id); }
   draw();
 }
@@ -220,8 +225,8 @@ function draw() {
   const fsel = fd && (["ptab", "open", "act", "stageOf", "filter", "view"].map((k) => fd[k] != null ? `[data-${k.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase())}="${fd[k]}"]` : "").find(Boolean));
   if (!EMP || EDIT) { box().innerHTML = companyForm(); restoreDrafts(); return; }
   const r = hash(), nav = NAV.filter(([, , f, roles]) => (!f || has(f)) && (!roles || roles.includes(ROLE)));
-  const page = nav.find((n) => n[0] === r.page) || (r.page === "offre" ? ["offres"] : nav[0]);
-  const body = r.page === "offre" ? workspace(r) : ({ accueil: home, offres: offersPage, candidatures: allApps, entretiens: interviewsPage, evaluations: evalsPage,
+  const page = nav.find((n) => n[0] === r.page) || (r.page === "offre" ? ["offres"] : r.page === "employe" ? ["personnel"] : nav[0]);
+  const body = r.page === "offre" ? workspace(r) : r.page === "employe" ? employeePage(r) : ({ personnel: staffPage, paie: payPage, organisation: orgPage, accueil: home, offres: offersPage, candidatures: allApps, entretiens: interviewsPage, evaluations: evalsPage,
     statistiques: statsPage, talents: talentsPage, equipe: teamPage, forfait: forfait, achats: achatsPage, demandes: requestsPage, integration: () => onboardingPage() }[page[0]] || home)();
   box().innerHTML = `
     <div class="ew-top">
@@ -303,6 +308,7 @@ function actions() {
     if (o.approval_status === "info_demandee") add({ key: "ord" + o.id, urgent: 1, txt: `${t("Commande")} ${o.reference} : ${t("informations demandées par ALO")}`, owner: t("Propriétaire du compte"), btn: "Répondre", href: "#achats" });
     else if (canPayOrder(o) || (o.path === "differe" && o.approval_status === "approuvee" && !o.terms_accepted_at)) add({ key: "ord" + o.id, txt: `${t("Commande")} ${o.reference} : ${t("une action vous attend")}`, owner: t("Propriétaire du compte"), due: o.due_date, btn: "Voir la commande", href: "#achats" });
   });
+  rhActions().forEach(add);
   liveJobs().forEach((j) => { const left = Math.ceil((endDate(j) - Date.now()) / DAY); if (left <= 7) add({ key: "exp" + j.id, txt: `${t("Votre offre")} « ${j.title} » ${t("expire dans")} ${Math.max(0, left)} ${t("jours")}`, owner: t("Recruteurs"), due: endDate(j).toISOString(), btn: "Ouvrir l’offre", href: `#offre-${j.id}`, job: j.id }); });
   return A.sort((p, q) => (q.urgent || 0) - (p.urgent || 0) || (p.due ? new Date(p.due) : 9e15) - (q.due ? new Date(q.due) : 9e15));
 }
@@ -1076,6 +1082,7 @@ async function openApp(id, tab) {
 document.addEventListener("click", async (e) => {
   const el = e.target.closest("button, a, tr[data-go]"); if (!el) { if (e.target.classList.contains("ew-drawer")) { OPEN = null; draw(); } return; }
   const d = el.dataset;
+  if (d.rh && await rhClick(el, d)) return;
   if (d.go && el.tagName === "TR" && !e.target.closest("a")) return go(d.go);
   if (d.act === "close") { OPEN = null; return draw(); }
   if (d.act === "reload") return location.reload();
@@ -1180,6 +1187,7 @@ window.addEventListener("pagehide", () => { if (box() && box().querySelector("fo
 document.addEventListener("input", (e) => {
   const el = e.target, d = el.dataset;
   if (el.form && box().contains(el) && el.type !== "file") keepDrafts();
+  if (d.staff === "q") { STAFF_F.q = el.value; const pos = el.selectionStart; draw(); const s = document.querySelector('[data-staff="q"]'); if (s) { s.focus(); s.setSelectionRange(pos, pos); } return; }
   if (d.filter === "q") { FILTER.q = el.value; const pos = el.selectionStart; draw(); const s = document.querySelector('[data-filter="q"]'); if (s) { s.focus(); s.setSelectionRange(pos, pos); } return; }
   if (d.n) { const j = JOBS_E.find((z) => z.id === +d.n); $("price-" + d.n).innerHTML = `${t("Frais supplémentaires")}${C()} <b>${usd(extraUnit(j) * Math.max(1, +el.value || 1))}</b>`; return; }
   if (d.sl != null && d.sl !== "") { STAGES_DRAFT[+d.sl].label = el.value; return; }
@@ -1190,6 +1198,7 @@ document.addEventListener("change", async (e) => {
   const el = e.target, d = el.dataset;
   if (el.name === "plan" && el.form && el.form.id === "em-company") el.form.querySelectorAll(".sk").forEach((l) => l.classList.toggle("on", l.querySelector("input").checked));
   if (el.matches("[data-nav]")) return go(el.value);
+  if ((d.staff && d.staff !== "q") || d.payi != null || d.rhtask != null || d.rhunit) { if (await rhChange(el, d)) return; }
   if (d.filter && d.filter !== "q") { FILTER[d.filter] = d.filter === "all" ? el.checked : d.filter === "min" ? +el.value : el.value; if (d.filter === "tjob") await loadTalents(+el.value); return draw(); }
   if (d.pick) { const id = +d.pick; if (el.checked) { if (PICK.size >= 4) { el.checked = false; return alert(t("Comparez 4 candidats au maximum.")); } PICK.add(id); } else PICK.delete(id); return draw(); }
   if (d.stageOf) return setStage(+d.stageOf, el.value);
@@ -1219,6 +1228,7 @@ document.addEventListener("submit", async (e) => {
   BUSY.add(key); busy(f, true); if (err) err.hidden = true;
   const done = (msg) => { BUSY.delete(key); f.reset(); delete DRAFTS[key]; dropDraft(key); if (msg) FLASH = msg; return draw(); };
   try {
+    if (f.dataset.rhf) { const m = await rhSubmit(f, e.submitter); if (m !== null) { BUSY.delete(key); busy(f, false); if (m) FLASH = m; return draw(); } }
     if (f.id === "em-company") {
       const row = Object.fromEntries(["company", "size", "sector", "city", "contact_name", "phone"].map((k) => [k, f.elements[k].value.trim()]));
       row.plan = f.elements.plan.value; row.updated_at = new Date().toISOString();
@@ -1357,6 +1367,7 @@ function demo() {
     { ...ob, id: "o4", reference: "ALO-2026-00036", package: "essential", postings: 1, positions: 2, days: 30, price_usd: 98, path: "payer", approval_status: "approuvee", payment_status: "non_payee", activation_status: "non_activee", status: "en_attente_paiement", created_at: dd(1), used_postings: 0, used_positions: 0 },
   ];
   ENT = entitlementsFrom(ORDERS);
+  ["personnel", "paie", "entites"].forEach((f) => ENT.add(f));   // sample: the briques after hiring, as during the pilot
   JOBS_E = [
     { id: 31, title: "Responsable financier", city: "Port-au-Prince", type: "Temps plein", status: "approved", positions: 3, hires: 1, package: pkg, days: 45, paid: true, created_at: dd(41), published_at: dd(40),
       skills: ["Reporting financier", "Excel", "QuickBooks", "Fiscalité", "Gestion budgétaire", "SAP"], responsibilities: ["Préparer les états financiers mensuels", "Superviser la gestion budgétaire"], questions: ["Quels logiciels comptables utilisez-vous ?"], applications: 0 },

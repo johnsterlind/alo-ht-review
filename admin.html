@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>(function(){try{var q=(new URLSearchParams(location.search).get("lang")||"").toLowerCase(),l=q==="ht"?"kr":q||localStorage.getItem("alo-lang");if(l==="en"||l==="kr"){document.documentElement.classList.add("i18n-wait");document.write('<script src="i18n.js?v=20261213n"><\/script>');setTimeout(function(){document.documentElement.classList.remove("i18n-wait")},2500)}}catch(e){}})();</script>
+  <script>(function(){try{var q=(new URLSearchParams(location.search).get("lang")||"").toLowerCase(),l=q==="ht"?"kr":q||localStorage.getItem("alo-lang");if(l==="en"||l==="kr"){document.documentElement.classList.add("i18n-wait");document.write('<script src="i18n.js?v=20261213r"><\/script>');setTimeout(function(){document.documentElement.classList.remove("i18n-wait")},2500)}}catch(e){}})();</script>
   <style>html.i18n-wait body{opacity:0}body{transition:opacity .12s ease-out}</style>
   <meta name="theme-color" content="#121A3A" />
   <title>Administration — alo.ht</title>
@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261213n" />
+  <link rel="stylesheet" href="styles.css?v=20261213r" />
 </head>
 <body>
   <a class="skip" href="#main" data-t>Aller au contenu</a>
@@ -36,7 +36,7 @@
       <div class="foot-cols">
         <div><h4 data-t>Trouver une opportunité</h4><a href="jobs.html" data-t>Toutes les opportunités</a><a href="signin.html" data-t>Créer mon profil</a><a href="cv.html" data-t>Créer mon CV avec l’IA</a><a href="profil.html" data-t>Profil ALO</a><a href="recommander.html" data-t>Prime d'embauche</a></div>
         <div><h4 data-t>PME</h4><a href="post.html" data-t>Publier une offre</a><a href="employeur.html" data-t>Espace employeur</a><a href="pme.html" data-t>Assistant IA de recrutement</a><a href="pme.html" data-t>Tarifs PME</a><a href="tarifs.html" data-t>Nos solutions de recrutement</a></div>
-        <div><h4 data-t>Grandes entreprises</h4><a href="entreprises.html" data-t>Solutions entreprise</a><a href="entreprises.html" data-t>Recrutement géré par ALO</a><a href="entreprises.html" data-t>Gestion du personnel (bientôt)</a><a href="organisations.html" data-t>Organisations & Institutions</a><a href="mailto:contact@alo.ht" data-t>Contacter l'équipe</a></div>
+        <div><h4 data-t>Grandes entreprises</h4><a href="entreprises.html" data-t>Solutions entreprise</a><a href="entreprises.html" data-t>Recrutement géré par ALO</a><a href="fonctionnalites.html#etapes" data-t>Gestion du personnel</a><a href="organisations.html" data-t>Organisations & Institutions</a><a href="etat.html" data-t>État et institutions publiques</a><a href="mailto:contact@alo.ht" data-t>Contacter l'équipe</a></div>
         <div><h4><span class="brand">alo<span>.</span>ht</span></h4><a href="apropos.html" data-t>À propos</a><a href="aide.html" data-t>Aide</a><a href="confidentialite.html" data-t>Confidentialité</a><a href="conditions.html" data-t>Conditions d'utilisation</a></div>
       </div>
       <div class="foot-bottom">
@@ -45,23 +45,24 @@
       </div>
     </div>
   </footer>
-  <script src="config.js?v=20261213n"></script>
+  <script src="config.js?v=20261213r"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-  <script src="app.js?v=20261213n"></script>
-  <script src="confiance.js?v=20261213n"></script>
-  <script src="outils.js?v=20261213n"></script>
-  <script src="jobs-lib.js?v=20261213n"></script>
+  <script src="app.js?v=20261213r"></script>
+  <script src="confiance.js?v=20261213r"></script>
+  <script src="outils.js?v=20261213r"></script>
+  <script src="jobs-lib.js?v=20261213r"></script>
   <script>
     // ALO administration: prices (packages, add-ons, discounts), quotation requests, orders and offers.
     // Access is checked by the database (is_admin()); this page only shows what the database allows.
     const x = (s) => esc(s || "");
     const fmt = (d) => d ? new Date(d).toLocaleDateString(LANG === "en" ? "en-US" : "fr-FR", { day: "numeric", month: "short", year: "numeric" }) : "";
     const box = () => document.getElementById("ad");
-    const TABS = [["prix", "Tarifs et options"], ["devis", "Demandes de devis"], ["commandes", "Commandes et paiements"], ["offres", "Offres à valider"], ["verifications", "Vérifications"], ["partenaires", "Partenaires"], ["salaires", "Taux salariaux"]];
+    const TABS = [["prix", "Tarifs et options"], ["devis", "Demandes de devis"], ["commandes", "Commandes et paiements"], ["offres", "Offres à valider"], ["verifications", "Vérifications"], ["partenaires", "Partenaires"], ["pilotes", "Accès pilotes"], ["salaires", "Taux salariaux"]];
     const ORDER_ST = { devis_demande: "Devis demandé", devis_envoye: "Devis envoyé", en_attente_paiement: "Paiement en attente", payee: "Payée", annulee: "Annulée" };
     const QUOTE_ST = { nouvelle: "Nouvelle", en_cours: "En cours", envoyee: "Devis envoyé", acceptee: "Acceptée", refusee: "Refusée" };
     const JOB_ST = { pending: "En vérification", approved: "En ligne", closed: "Fermée" };
-    let VQ = [], PARTNERS = [], VSEL = null, NEWKEY = null;
+    let VQ = [], PARTNERS = [], VSEL = null, NEWKEY = null, EMPLOYERS = [], EMP_Q = "";
+    const PILOT = [["personnel", "Gestion du personnel"], ["paie", "Préparation de la paie"], ["entites", "Unités et entités"]];
     let BONUS = null, TAB = location.hash.slice(1) || "prix", QUOTES = [], ORD = [], JOBSA = [], MSG = "", OQ = "traiter", ODET = null, OSEL = null;
 
     async function load() {
@@ -82,6 +83,7 @@
       // Added by supabase-update-15.sql (empty until it runs).
       try { const r = await c.rpc("admin_verifications"); if (!r.error) VQ = r.data || []; } catch {}
       try { const r = await c.rpc("admin_partners"); if (!r.error) PARTNERS = r.data || []; } catch {}
+      try { const r = await c.rpc("admin_employers"); if (!r.error) EMPLOYERS = r.data || []; } catch {}
     }
     const opts = (map, cur) => Object.entries(map).map(([k, v]) => `<option value="${k}" ${k === cur ? "selected" : ""}>${t(v)}</option>`).join("");
 
@@ -91,7 +93,7 @@
         <h1>${t("Administration")}</h1>
         <div class="sk-row em-filter">${TABS.map(([k, l]) => `<button type="button" class="sk ${TAB === k ? "on" : ""}" data-tab="${k}">${t(l)}${pend[k] ? ` (${pend[k]})` : ""}</button>`).join("")}</div>
         ${MSG ? `<p class="em-ok">${x(MSG)}</p>` : ""}
-        ${TAB === "prix" ? prices() : TAB === "devis" ? quotes() : TAB === "commandes" ? orders() : TAB === "salaires" ? salaryRules() : TAB === "verifications" ? verifQueue() : TAB === "partenaires" ? partnersPage() : offers()}`;
+        ${TAB === "prix" ? prices() : TAB === "devis" ? quotes() : TAB === "commandes" ? orders() : TAB === "salaires" ? salaryRules() : TAB === "verifications" ? verifQueue() : TAB === "partenaires" ? partnersPage() : TAB === "pilotes" ? pilotsPage() : offers()}`;
       MSG = "";
     }
     function prices() {
@@ -108,6 +110,8 @@
         <section class="ap-card"><h2>${t("Options")}</h2><p class="hint-l">${t("Les options standard ont un prix fixe et précisent ce qui est inclus. Sans prix approuvé, elles affichent « Prix à confirmer ». Seuls les services sur mesure sont « sur devis ».")}</p>
           ${(() => { const n = CATALOG.filter((c) => c.kind === "addon" && c.active !== false && c.price_usd == null && !isCustomAddon(c)).length; return n ? `<p class="ad-warn">${n} ${t("option(s) standard sans prix approuvé")}</p>` : ""; })()}
           <div class="em-table"><table><thead><tr><th>${t("Nom")}</th><th>${t("Prix ($ US)")}</th><th>${t("Unité")}</th><th>${t("Jours")}</th><th>${t("Actif")}</th></tr></thead><tbody>${CATALOG.filter((c) => c.kind === "addon").map(row).join("")}</tbody></table></div></section>
+        <section class="ap-card"><h2>${t("Après l’embauche (par employé et par mois)")}</h2><p class="hint-l">${t("Sans prix approuvé, la page Tarifs affiche « Prix à confirmer ».")}</p>
+          <div class="em-table"><table><thead><tr><th>${t("Nom")}</th><th>${t("Prix ($ US)")}</th><th>${t("Unité")}</th><th>${t("Jours")}</th><th>${t("Actif")}</th></tr></thead><tbody>${CATALOG.filter((c) => c.kind === "abonnement").map(row).join("") || `<tr><td colspan="5">${t("Disponible après la mise à jour 16 de la base de données.")}</td></tr>`}</tbody></table></div></section>
         <section class="ap-card"><h2>${t("Remises sur volume")}</h2>
           ${disc.length ? `<div class="em-table"><table><thead><tr><th>${t("Nom")}</th><th>${t("S’applique à")}</th><th>${t("À partir de")}</th><th>${t("Remise (%)")}</th><th>${t("Actif")}</th></tr></thead><tbody>${disc.map((d) => `<tr data-id="${x(d.id)}"><td><b>${x(d.name)}</b></td><td>${t(d.applies_to === "postings" ? "offres" : "postes")}</td><td><input class="ad-in sm" data-f="min_qty" type="number" min="2" value="${d.min_qty}" /></td><td><input class="ad-in sm" data-f="discount_pct" type="number" min="0" max="90" step="0.5" value="${d.discount_pct}" /></td><td><input type="checkbox" data-f="active" ${d.active !== false ? "checked" : ""} /></td></tr>`).join("")}</tbody></table></div>` : `<p class="hint-l">${t("Aucune remise pour l’instant.")}</p>`}
           <form class="ad-new" id="ad-disc">
@@ -174,6 +178,14 @@
             <label class="field"><span>${t("E-mail du contact technique")}</span><input name="email" type="email" maxlength="160" /></label>
             <fieldset class="ew-fs"><legend>${t("Informations qu’il peut demander")}</legend>${Object.entries(SCOPES).map(([k, [n]]) => `<label class="pq-consent"><input type="checkbox" name="scope" value="${k}" ${k !== "contact" ? "checked" : ""} /><span>${t(n)}</span></label>`).join("")}</fieldset>
             <button class="btn" type="submit">${t("Créer et afficher la clé")}</button></form></section>`;
+    }
+    // ---------- Pilot access to the briques after hiring (until packages are decided) ----------
+    function pilotsPage() {
+      const q = norm(EMP_Q), list = EMPLOYERS.filter((e) => !q || norm(`${e.company} ${e.owner_email}`).includes(q));
+      return `<section class="ap-card"><h2>${t("Accès pilotes")}</h2><p class="hint-l">${t("Activez la gestion du personnel, la paie et les unités pour une organisation pilote. Le prix par employé reste à confirmer.")}</p>
+        <input class="ew-search" type="search" placeholder="${t("Entreprise ou e-mail")}" value="${x(EMP_Q)}" data-empq />
+        ${list.map((e) => `<div class="ad-item"><div class="em-job-top"><div><b>${x(e.company)}</b><span>${x(e.owner_email || "")}${e.size ? " · " + x(t(e.size)) : ""}</span></div></div>
+          <div class="row">${PILOT.map(([f, l]) => `<label class="pq-consent"><input type="checkbox" data-grant="${f}" data-emp="${e.id}" ${(e.grants || []).includes(f) ? "checked" : ""} /><span>${t(l)}</span></label>`).join("")}</div></div>`).join("") || `<p class="hint-l">${t("Aucune organisation.")}</p>`}</section>`;
     }
     function quotes() {
       return `<section class="ap-card">${QUOTES.map((q) => `
@@ -332,6 +344,8 @@
         const v = el.type === "checkbox" ? el.checked : el.dataset.text ? el.value.trim() : el.value === "" ? null : +el.value;
         return save(() => db().from("pricing_catalog").update({ [el.dataset.f]: v, updated_at: new Date().toISOString() }).eq("id", tr.dataset.id));
       }
+      if (el.dataset.grant) { if (DEMO) { const e = EMPLOYERS.find((z) => z.id === el.dataset.emp); e.grants = el.checked ? [...e.grants, el.dataset.grant] : e.grants.filter((g) => g !== el.dataset.grant); return draw(); }
+        return save(() => db().rpc("admin_grant", { p_employer: el.dataset.emp, p_feature: el.dataset.grant, p_on: el.checked, p_note: "pilote" })); }
       if (el.dataset.quote) return save(() => db().from("quote_requests").update({ status: el.value }).eq("id", el.dataset.quote));
       if (el.dataset.job) return save(() => db().rpc("admin_set_job", { p_job: +el.dataset.job, p_status: el.value }));
     });
@@ -366,10 +380,12 @@
       const f = e.target, row = { id: "remise_" + Date.now().toString(36), kind: "discount", name: f.elements.name.value.trim(), applies_to: f.elements.applies_to.value, min_qty: +f.elements.min_qty.value, discount_pct: +f.elements.discount_pct.value, sort: 50 };
       save(() => db().from("pricing_catalog").insert(row));
     });
+    document.addEventListener("input", (e) => { if (e.target.dataset.empq != null) { EMP_Q = e.target.value; const pos = e.target.selectionStart; draw(); const s2 = document.querySelector("[data-empq]"); if (s2) { s2.focus(); s2.setSelectionRange(pos, pos); } } });
     function demo() {
       const d = (n) => new Date(Date.now() - n * 864e5).toISOString();
       VQ = [{ id: 11, email: "mj.pierre@exemple.com", name: "Marie-Jeanne Pierre", kind: "diplome", label: "Licence en comptabilité — Université d’État d’Haïti — 2022", details: { who: "Université d’État d’Haïti", contact: "Service de la scolarité" }, documents: [{ path: "demo/diplome.pdf", name: "diplome.pdf" }], status: "soumise", created_at: d(1), updated_at: d(1) },
         { id: 12, email: "j.baptiste@exemple.com", name: "Jean Baptiste", kind: "identite", label: "Jean Baptiste", details: {}, documents: [{ path: "demo/cin.jpg", name: "cin.jpg" }], status: "verifiee", method: "video", verified_at: d(3), verified_by_email: "equipe@alo.ht", created_at: d(4), updated_at: d(3) }];
+      EMPLOYERS = [{ id: "e1", company: "Konekte Telecom", owner_email: "marie@konekte.ht", size: "50 à 249 employés", grants: ["personnel"] }, { id: "e2", company: "Fondation Lakay", owner_email: "rose@exemple.org", size: "10 à 49 employés", grants: [] }];
       PARTNERS = [{ id: "7b1e0c2a-0000-4000-8000-000000000001", name: "Plateforme partenaire (exemple)", website: "https://exemple.com", contact_email: "tech@exemple.com", scopes: ["profil", "verifications"], key_prefix: "alo_3f9a1c2b", active: true, created_at: d(10), consents_active: 4, reads_30d: 12, last_read: d(1) }];
       QUOTES = [{ id: "q1", organization: "Fondation Lakay", category: "organisation", size: "50 à 249 employés", contact_name: "Rose Michel", email: "rose@exemple.org", phone: "+509 3100 0000", postings_est: 6, positions_est: 12, services: ["Recrutement de consultants (termes de référence)", "Grilles d’évaluation des candidats"], needs: "Recrutement de 12 agents de terrain pour un projet de 18 mois.", status: "nouvelle", created_at: d(1) }];
       ORD = [{ id: "o2", reference: "ALO-2026-00031", owner_email: "rh@konekte.ht", company: "Fondation Lakay", package: "professional", postings: 2, positions: 3, addons: [], price_usd: 447, path: "devis", approval_status: "en_examen", payment_status: "non_payee", activation_status: "non_activee", documents: 1, outstanding: 0, overdue: 0, created_at: d(3) },
