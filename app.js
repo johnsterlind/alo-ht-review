@@ -79,7 +79,7 @@ mergeI18n();
 let I18N_LOADING = null;
 function loadI18n() {
   if (window.ALO_I18N) { mergeI18n(); return Promise.resolve(); }
-  return I18N_LOADING || (I18N_LOADING = new Promise((ok) => { const s = document.createElement("script"); s.src = "i18n.js?v=20261213c"; s.onload = () => { mergeI18n(); ok(); }; s.onerror = () => ok(); document.head.appendChild(s); }));
+  return I18N_LOADING || (I18N_LOADING = new Promise((ok) => { const s = document.createElement("script"); s.src = "i18n.js?v=20261213f"; s.onload = () => { mergeI18n(); ok(); }; s.onerror = () => ok(); document.head.appendChild(s); }));
 }
 function getLang() { try { const l = localStorage.getItem("alo-lang"); return ["fr", "kr", "en"].includes(l) ? l : "fr"; } catch { return "fr"; } }
 function setLang(l) { try { localStorage.setItem("alo-lang", l); } catch {} }
@@ -877,7 +877,7 @@ function setupMotion() {
     h.innerHTML = words.map((w, i) => `<span class="hw" aria-hidden="true" style="--i:${i}">${esc(w)}</span>`).join(" "); });
   let pending = items;
   const check = () => {
-    pending = pending.filter(([el, run]) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * 0.95 && r.bottom > 0) { run(); return false; } return true; });
+    pending = pending.filter(([el, run]) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * 1.15 && r.bottom > 0) { run(); return false; } return true; });
     if (!pending.length) { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); }
   };
   let ticking = false;

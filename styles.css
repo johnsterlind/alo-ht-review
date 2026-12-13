@@ -2801,3 +2801,63 @@ b .unit { font-size: .45em; font-weight: 700; margin-left: 5px; letter-spacing: 
 .dv-code { background: #121A3A; color: #E8ECF7; border-radius: 12px; padding: 14px; overflow-x: auto; font-size: 13px; line-height: 1.5; }
 .dv-t { width: 100%; border-collapse: collapse; font-size: 14px; } .dv-t th, .dv-t td { text-align: left; padding: 8px; border-top: 1px solid var(--line); vertical-align: top; }
 @media (max-width: 760px) { .cf-item { flex-direction: column; align-items: stretch; } .cf-item .btn { width: 100%; } .cs-box { padding: 18px; } }
+
+/* =====================================================================
+   Design refresh (13 Dec 2026): calmer, more human, one system.
+   - Type: the extra-bold weight (800) is no longer loaded, so every 800 renders at 700; headings are tighter.
+   - No uppercase labels anywhere (founder rule); small labels are sentence case, muted, 600.
+   - « Bientôt », « Exemple » and other tags are quiet, square-ish tags, not loud pills.
+   - Three corner sizes: 10 px (fields, small tags), 14 px (cards), 999 px (buttons and chips).
+   - Sections appear earlier and with less movement; nothing waits off screen.
+   ===================================================================== */
+:root { --r-sm: 10px; --r-md: 14px; --line: #E7E6E1; --muted: #5B6070; --shadow: 0 1px 2px rgba(18,26,58,.05), 0 4px 14px rgba(18,26,58,.05); }
+body { color: #20263B; }
+h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.02em; }
+h1 { letter-spacing: -0.025em; }
+p { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
+body *:not(.logo):not(.brand):not(.sc-logo) { text-transform: none !important; }
+.hm-ex, .hm-lbl, .tl-badge, .sc-tag, .rm-label, .win-label, .cond-k, .tf-inc-h, .pj-sum-h, .pw-pack-l, .pw-n, .spp-label, .kicker, .m-langs-h, .eyebrow, .lang-code, .lang-cur, .co-on, .tf-tag em, th { letter-spacing: 0 !important; }
+
+/* Quiet tags */
+.soon { background: #FFF3CC; color: #6B4A00; font-size: 12px; font-weight: 600; border-radius: 6px; padding: 2px 7px; letter-spacing: 0; }
+.hm-ex, .ex-tag { font-size: 12px !important; font-weight: 600 !important; border-radius: 6px !important; }
+.st { border-radius: 6px; font-weight: 600; }
+.sc-tag, .sc-list i { font-size: 12px !important; }
+
+/* Labels above titles: small, muted, sentence case */
+.kicker, .eyebrow, .spp-label, .win-label, .rm-label, .tf-inc-h, .pj-sum-h, .pw-pack-l { font-size: 13px; font-weight: 600; }
+.kicker:not(.light), .spp-label, .tf-inc-h, .pj-sum-h, .pw-pack-l { color: #086B4D; }
+
+/* Corners and surfaces */
+.ap-card, .ew-card, .tf-card, .job-card, .jc, .cs-box, .cond-box, .cond-item, .co-pack, .co-path, .ew-offer, .scard, .lc li, .hm-card, .do-card, .doc-sec .fx-ai, .sp-todo, .ad-item.on, .pw-dlg { border-radius: var(--r-md) !important; }
+input, select, textarea, .field input, .field select, .field textarea { border-radius: var(--r-sm); }
+.ap-card { box-shadow: var(--shadow); border-color: var(--line); }
+
+/* Buttons: same height everywhere, no jump on hover */
+.btn { font-weight: 700; min-height: 44px; }
+.btn:hover { transform: none; }
+.btn-lg { min-height: 52px; }
+
+/* Motion: sections appear sooner and move less */
+.js-motion .reveal { transform: translateY(8px); transition: opacity .3s ease-out, transform .3s ease-out; }
+
+/* Mon espace: the three rings stay on one line on phones */
+@media (max-width: 860px) {
+  .sp-rings { gap: 6px; flex-wrap: nowrap; justify-content: space-between; }
+  .sp-ring { width: 33%; }
+  .sp-gauge { width: 230px; }
+  .sp-g-mid b { font-size: 40px; }
+}
+
+/* Phone fixes from the review */
+.ot-tiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.ot-tile, .ot-tile > *, .ot-tile input, .ot-tile .two > * { min-width: 0; }
+.ot-tile input { width: 100%; }
+.ew-share-to { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.ew-share-to .btn { width: 100%; }
+@media (max-width: 760px) {
+  .ew-ws-head h1 { font-size: 24px; }
+  .ew-top { gap: 6px; }
+}
+@media (max-width: 860px) { .sp-hero h2, .sp-hero .sp-hi, .sp-hero-l > * { text-align: center; } }
