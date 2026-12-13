@@ -182,7 +182,7 @@ function editView() {
 
 function reviewView() {
   const list = (arr) => arr.length ? `<ul class="rv-list">${arr.map((s) => `<li>${s}</li>`).join("")}</ul>` : `<p class="hint-l">—</p>`;
-  const vis = [["public", "Public", "Visible par tous, y compris via vos cartes et votre QR code."], ["recruteurs", "Recruteurs", "Partagé uniquement avec les employeurs vérifiés."], ["prive", "Privé", "Visible par vous seul."]];
+  const vis = [["public", "Public", "Visible par tous, y compris via vos cartes et votre QR code."], ["recruteurs", "Recruteurs", "Partagé uniquement avec les employeurs inscrits sur ALO."], ["prive", "Privé", "Visible par vous seul."]];
   return `
     <div class="mp-head"><h1>${t("Votre Profil ALO est presque prêt !")}</h1><span class="mp-save" id="mp-status"></span></div>
     <div class="mp-progress"><div class="mp-bar"><i style="width:${completion()}%"></i></div><span>${t("Profil complété à")} ${completion()} %</span></div>
