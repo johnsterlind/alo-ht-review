@@ -2917,3 +2917,28 @@ input, select, textarea, .field input, .field select, .field textarea { border-r
   .pf-hero .eyebrow { justify-content: center; }
 }
 @media (max-width: 760px) { .pf-hero .eyebrow { display: flex; justify-content: center; } }
+
+/* ---------- Homepage: benefits as a numbered card, left-aligned (redesign) ---------- */
+.hm-benefits { counter-reset: hb; display: grid !important; gap: 0; text-align: left !important; max-width: 440px; margin: 18px 0 22px !important;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: 2px 18px; box-shadow: var(--shadow); }
+.hm-benefits li { counter-increment: hb; display: grid; grid-template-columns: 30px 1fr; align-items: baseline; padding: 12px 0 !important; font-weight: 600; color: var(--navy); }
+.hm-benefits li::before { content: counter(hb, decimal-leading-zero) !important; position: static !important; width: auto !important; height: auto !important; background: none !important; box-shadow: none !important; border-radius: 0 !important;
+  font-size: 13px; font-weight: 700; color: #086B4D; }
+.hm-benefits li + li { border-top: 1px solid var(--line) !important; }
+.hm-benefits.light { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.16); box-shadow: none; }
+.hm-benefits.light li { color: #fff; }
+.hm-benefits.light li::before { color: var(--yellow); }
+.hm-benefits.light li + li { border-top-color: rgba(255,255,255,.14) !important; }
+@media (max-width: 760px) { .hm-benefits { margin: 18px auto 22px !important; } }
+
+/* ---------- Employer dashboard: a compact identity bar (redesign) ---------- */
+.ew-top { flex-direction: row !important; text-align: left !important; align-items: center; justify-content: space-between; flex-wrap: nowrap;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 14px; margin: 16px 0 12px; box-shadow: var(--shadow); }
+.ew-top > div { min-width: 0; display: flex; flex-direction: column; }
+.ew-top .spp-label { font-size: 12.5px; }
+.ew-co { font-size: 17px !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ew-role { font-size: 12.5px; }
+.ew-top .btn { flex: none; padding: 8px 14px; font-size: 14px; }
+.ew-nav-m select { border: 1px solid var(--line) !important; background: var(--soft) !important; font-weight: 600 !important; border-radius: var(--r-sm) !important; }
+@media (max-width: 760px) { .ew-hello { margin-top: 6px; } .ew-hello h1 { font-size: 26px; } }
+@media (min-width: 761px) { .ew-nav { flex-wrap: wrap; overflow: visible; row-gap: 2px; } }
