@@ -12,4 +12,6 @@ window.ALO_CONFIG = {
   SUPABASE_ANON_KEY: "sb_publishable_O_NYCIzTde96Qaui0smDNQ_5lJaCFtf",
   // Set to true once the AI edge function (supabase/functions/cv-assistant) is deployed.
   AI_ASSISTANT: false,
+  // true once the ALO team is ready to process verification requests (admin.html → « Vérifications »).
+  VERIFICATION: false,
 };

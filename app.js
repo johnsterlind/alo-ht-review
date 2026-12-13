@@ -79,7 +79,7 @@ mergeI18n();
 let I18N_LOADING = null;
 function loadI18n() {
   if (window.ALO_I18N) { mergeI18n(); return Promise.resolve(); }
-  return I18N_LOADING || (I18N_LOADING = new Promise((ok) => { const s = document.createElement("script"); s.src = "i18n.js?v=20261213b"; s.onload = () => { mergeI18n(); ok(); }; s.onerror = () => ok(); document.head.appendChild(s); }));
+  return I18N_LOADING || (I18N_LOADING = new Promise((ok) => { const s = document.createElement("script"); s.src = "i18n.js?v=20261213c"; s.onload = () => { mergeI18n(); ok(); }; s.onerror = () => ok(); document.head.appendChild(s); }));
 }
 function getLang() { try { const l = localStorage.getItem("alo-lang"); return ["fr", "kr", "en"].includes(l) ? l : "fr"; } catch { return "fr"; } }
 function setLang(l) { try { localStorage.setItem("alo-lang", l); } catch {} }
@@ -573,7 +573,7 @@ const BASE_FEATURES = ["overview", "jobs", "pipeline", "screening_basic"];
 // The 8 steps of a talent's path (the « briques »). Status is what works on alo.ht today: never mark a step « Disponible » before it is.
 const LIFECYCLE = [
   ["Découvrir", "ok", "Offres consultables sans compte, recherche, talents qui acceptent d’être vus."],
-  ["Vérifier", "soon", "Vérification de l’identité et des qualifications."],
+  ["Vérifier", window.ALO_CONFIG && window.ALO_CONFIG.VERIFICATION ? "ok" : "soon", "Vérification de l’identité et des qualifications, avec la méthode et la date."],
   ["Embaucher", "ok", "Offres, candidatures, entretiens, grilles d’évaluation, rôles d’équipe et approbations."],
   ["Intégrer", "ok", "Documents et tâches ouverts dès l’embauche confirmée, sans rien ressaisir."],
   ["Gérer", "soon", "Dossier du salarié et suivi au quotidien."],

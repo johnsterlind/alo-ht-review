@@ -11,7 +11,7 @@ const daysSince = (d) => Math.floor((Date.now() - new Date(d)) / DAY);
 
 let EMP = null, ROLE = "proprietaire", ENT = new Set(BASE_FEATURES), ORDERS = [], JOBS_E = [], APPS = [], INTERVIEWS = [], MEMBERS = [];
 let CRITERIA = {}, MYSCORES = {}, RESULTS = {}, NOTES = {}, TALENTS = {};
-let REQUESTS = [], ONBOARD = [], PEOPLE = [], HISTORY = {}, REPORTS = {};
+let REQUESTS = [], ONBOARD = [], PEOPLE = [], HISTORY = {}, REPORTS = {}, VERIFIED = {};
 const PHONE = matchMedia("(max-width: 760px)");
 const NEW_FILTER = () => ({ q: "", stage: "", min: 0, all: false, job: "", sort: "" });
 let OPEN = null, PICK = new Set(), FILTER = NEW_FILTER(), VIEW = null, EDIT = false, FLASH = "", FLASH_ERR = false;
@@ -795,10 +795,16 @@ function panel() {
     <div class="ew-dbody">${({ profil: () => pProfile(a, j), analyse: () => pAnalysis(a, j, ins), notes: () => pNotes(a), entretien: () => pInterview(a), eval: () => pEval(a, j) }[tab])()}</div>
   </div></div>`;
 }
+// Only items the ALO team really verified, with how and when. Everything else stays « déclaré » by the candidate.
+function pVerified(a) {
+  const v = DEMO ? (a.id === 101 ? [{ kind: "diplome", label: "Licence en sciences comptables — UEH — 2018", method: "etablissement", verified_at: "2026-12-02T14:00:00Z" }] : []) : VERIFIED[a.id] || [];
+  return v.length ? `<div class="ew-verif"><h3>${t("Éléments vérifiés par ALO")}</h3><ul>${v.map((z) => `<li><b>${x(z.label)}</b><small>${t(VKIND[z.kind] || "")} · ${t(VMETHOD[z.method] || "")} · ${fmt(z.verified_at)}</small></li>`).join("")}</ul></div>`
+    : `<p class="hint-l">${t("Aucun élément vérifié par ALO : les informations sont déclarées par le candidat.")}</p>`;
+}
 function pSource(a) { return `<p class="hint-l">${t("Provenance")}${C()} ${t(APPLY_SOURCES[a.source || "alo"] || a.source)}${a.source === "import" ? ` · ${t("candidat importé par votre équipe")}` : ""}</p>`; }
 function pProfile(a, j) {
   const d = a.data || {};
-  return `${pSource(a)}
+  return `${pSource(a)}${pVerified(a)}
     ${a.message ? `<h3>${t("Message")}</h3><p>${x(a.message)}</p>` : ""}
     ${(d.experiences || []).length ? `<h3>${t("Expériences professionnelles")}</h3>${d.experiences.map((e) => `<div class="pv-item"><b>${x(e.role)}</b><span>${x(e.company)} · ${x([e.start, e.end].filter(Boolean).join(" – "))}</span>${(e.bullets || []).length ? `<ul>${e.bullets.map((b) => `<li>${x(b)}</li>`).join("")}</ul>` : ""}</div>`).join("")}` : ""}
     ${(d.education || []).length ? `<h3>${t("Formations et diplômes")}</h3>${d.education.map((e) => `<div class="pv-item"><b>${x(e.degree)}</b><span>${x(e.school)} · ${x(e.year)}</span></div>`).join("")}` : ""}
@@ -1062,6 +1068,7 @@ async function openApp(id, tab) {
   draw(); // open at once; the rest loads behind
   if (a && kindOf(a) === "new" && can("gerer")) { const rev = pipeline().find((s) => s.kind === "review"); if (rev) await setStage(id, rev.id, true); }
   let again = false;
+  if (!DEMO && VERIFIED[id] === undefined) { try { const r = await db().rpc("application_verifications", { p_app: id }); VERIFIED[id] = r.error ? [] : r.data || []; } catch { VERIFIED[id] = []; } again = true; }
   if (!DEMO && !NOTES[id]) { try { NOTES[id] = await rpc("application_notes_for", { p_app: id }); } catch { NOTES[id] = null; FLASH = t("Les notes n’ont pas pu être chargées."); FLASH_ERR = true; } again = true; }
   if (a && has("evaluation_matrix") && !CRITERIA[a.job_id]) { await loadEval(a.job_id); again = true; }
   if (again && OPEN === id) draw();

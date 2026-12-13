@@ -2773,3 +2773,31 @@ b .unit { font-size: .45em; font-weight: 700; margin-left: 5px; letter-spacing: 
 .lc p { margin: 4px 0 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
 .lc-on { font-size: 12px; font-weight: 700; color: #086B4D; margin-left: 6px; }
 @media (max-width: 760px) { .lc { grid-template-columns: 1fr; } }
+
+/* ---------- Trust: verification and consent ---------- */
+.wrap.narrow { max-width: 760px; }
+.cf-list { display: flex; flex-direction: column; }
+.cf-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.cf-item:first-child { border-top: 0; }
+.cf-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.cf-main b { color: var(--navy); overflow-wrap: anywhere; }
+.cf-main small { color: var(--muted); font-size: 13px; }
+.cf-main .st { align-self: flex-start; }
+.cf-k { font-size: 12.5px; font-weight: 700; color: #086B4D; }
+.cf-ask { background: #FFF4DB; border-radius: 10px; padding: 8px 12px; margin: 6px 0 0; font-size: 14px; }
+.cf-scopes { font-size: 13.5px; color: var(--navy); }
+.cf-form { margin: 0 0 12px; }
+.cs-box { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px; margin: 24px 0; }
+.cs-box h1 { font-size: 24px; margin: 0 0 6px; }
+.cs-scopes { border: 0; padding: 0; margin: 16px 0; } .cs-scopes legend { font-weight: 700; margin-bottom: 6px; }
+.cs-scopes .pq-consent span { display: flex; flex-direction: column; } .cs-scopes small { color: var(--muted); font-size: 13px; }
+.cs-rules { color: var(--muted); font-size: 14px; padding-left: 18px; margin: 12px 0 16px; }
+.cs-code { font-family: ui-monospace, Menlo, monospace; font-size: 15px; background: var(--soft); border-radius: 10px; padding: 10px 12px; overflow-wrap: anywhere; user-select: all; }
+.vmark { font-size: 12px; font-weight: 700; color: #086B4D; margin-left: 6px; }
+.ew-verif ul { list-style: none; padding: 0; margin: 6px 0 12px; } .ew-verif li { padding: 6px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; }
+.ew-verif small { color: var(--muted); font-size: 13px; }
+.ad-vd { margin-top: 10px; } .ad-vf { margin-top: 10px; } .ad-item.on { background: var(--soft); border-radius: 12px; padding: 12px; }
+.ad-key { border: 2px solid #086B4D; }
+.dv-code { background: #121A3A; color: #E8ECF7; border-radius: 12px; padding: 14px; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+.dv-t { width: 100%; border-collapse: collapse; font-size: 14px; } .dv-t th, .dv-t td { text-align: left; padding: 8px; border-top: 1px solid var(--line); vertical-align: top; }
+@media (max-width: 760px) { .cf-item { flex-direction: column; align-items: stretch; } .cf-item .btn { width: 100%; } .cs-box { padding: 18px; } }

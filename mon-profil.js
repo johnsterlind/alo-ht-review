@@ -20,6 +20,7 @@ const blank = () => ({
   preferences: { jobs: "", cities: "", contracts: [], availability: "", salary: "", open: true },
   visibility: "recruteurs", published: false, step: "welcome", section: 0, started: false,
 });
+let VIDX = {}; // verified items (confiance.js), loaded with the profile
 let P = blank(), ME = null, LI = null, CHAT = [], PROPOSED = null, saveTimer = null, IMPORT = null, NOTICE = "";
 
 // ---- Saving --------------------------------------------------------------------------
@@ -218,11 +219,11 @@ function profileView() {
       </header>
       <div class="pv-progress"><div class="mp-bar"><i style="width:${completion()}%"></i></div><span>${t("Profil complété à")} ${completion()} %</span></div>
       ${sec("Profil", P.summary ? `<p>${x(P.summary)}</p>` : "")}
-      ${sec("Expériences professionnelles", items(P.experiences, (e) => `<div class="pv-item"><b>${x(e.role)}</b><span>${x(e.company)} · ${x([e.start, e.end].filter(Boolean).join(" – "))}</span>${(e.bullets || []).length ? `<ul>${e.bullets.map((b) => `<li>${x(b)}</li>`).join("")}</ul>` : ""}</div>`))}
-      ${sec("Formations et diplômes", items(P.education, (e) => `<div class="pv-item"><b>${x(e.degree)}</b><span>${x(e.school)} · ${x(e.year)}</span></div>`))}
+      ${sec("Expériences professionnelles", items(P.experiences, (e) => `<div class="pv-item"><b>${x(e.role)}${verifMark(VIDX, "experience", `${e.role}|${e.company}`)}</b><span>${x(e.company)} · ${x([e.start, e.end].filter(Boolean).join(" – "))}</span>${(e.bullets || []).length ? `<ul>${e.bullets.map((b) => `<li>${x(b)}</li>`).join("")}</ul>` : ""}</div>`))}
+      ${sec("Formations et diplômes", items(P.education, (e) => `<div class="pv-item"><b>${x(e.degree)}${verifMark(VIDX, "diplome", `${e.degree}|${e.school}`)}</b><span>${x(e.school)} · ${x(e.year)}</span></div>`))}
       ${sec("Compétences", P.skills.length ? `<div class="pv-chips">${P.skills.map((k) => `<span>${x(k)} <small>${t("Déclarée")}</small></span>`).join("")}</div>` : "")}
       ${sec("Langues", P.languages.length ? `<p>${P.languages.map(x).join(" · ")}</p>` : "")}
-      ${sec("Certifications", items(P.certifications, (c) => `<div class="pv-item"><b>${x(c.name)}</b><span>${x(c.issuer)} · ${x(c.year)}</span></div>`))}
+      ${sec("Certifications", items(P.certifications, (c) => `<div class="pv-item"><b>${x(c.name)}${verifMark(VIDX, "certification", `${c.name}|${c.issuer}`)}</b><span>${x(c.issuer)} · ${x(c.year)}</span></div>`))}
       ${sec("Projets et réalisations", items(P.projects, (p) => `<div class="pv-item"><b>${x(p.name)}</b><span>${x(p.description)}</span></div>`))}
     </div>`;
 }
@@ -387,6 +388,7 @@ async function init() {
   LI = linkedinInfo(ME);
   let had = false;
   const saved = await loadMyProfile();
+  loadMyVerifications().then((l) => { VIDX = verifIndex(DEMO ? [] : l); }).catch(() => {});
   if (saved) { P = { ...blank(), ...saved, preferences: { ...blank().preferences, ...(saved.preferences || {}) } }; had = true; }
   if (!P.email) P.email = LI.email;
   if (!P.photo && LI.photo) P.photo = LI.photo;
