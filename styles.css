@@ -2861,3 +2861,59 @@ input, select, textarea, .field input, .field select, .field textarea { border-r
   .ew-top { gap: 6px; }
 }
 @media (max-width: 860px) { .sp-hero h2, .sp-hero .sp-hi, .sp-hero-l > * { text-align: center; } }
+
+/* ---------- Job page: company, title, pay, tags (redesign) ---------- */
+.jd-co-row { display: flex; align-items: center; gap: 12px; }
+.jd-co-row .jlogo { width: 44px; height: 44px; font-size: 15px; flex: none; }
+.jd-co-row div { display: flex; flex-direction: column; min-width: 0; }
+.jd-co { color: var(--navy); font-size: 15px; font-weight: 600; margin: 0; }
+.jd-when { color: var(--muted); font-size: 13px; }
+.jd-h { font-size: clamp(24px, 3vw, 30px); line-height: 1.2; margin: 14px 0 6px; }
+.jd-pay { margin: 0 0 14px; color: #086B4D; font-weight: 700; font-size: 17px; }
+.jd-pay.none { color: var(--muted); font-weight: 500; font-size: 15px; }
+.jd-tags { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-wrap: wrap; gap: 6px; }
+.jd-tags li { background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+@media (max-width: 899px) {
+  .jd-head { text-align: center; }
+  .jd-co-row { justify-content: center; text-align: left; }
+  .jd-tags { justify-content: center; }
+  .jd-actions { flex-direction: column; align-items: stretch; }
+  .jd-actions .btn { width: 100%; justify-content: center; }
+  .apply-bar { padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .apply-bar .btn { flex: 1; width: 100%; font-size: 15px; justify-content: center; }
+}
+.apply-bar { transition: transform .2s ease-out; }
+.apply-bar.ab-off { transform: translateY(110%); }
+@media (prefers-reduced-motion: reduce) { .apply-bar { transition: none; } }
+
+/* ---------- Mon espace summary on phones (redesign) ---------- */
+.sp-stats { display: none; }
+@media (max-width: 860px) {
+  .sp-hero { gap: 4px; padding: 20px 16px 16px; grid-template-areas: "l" "g" "r" "s"; }
+  .sp-hello { margin: 0; }
+  .sp-hero h2 { font-size: 26px; margin: 2px 0 14px; }
+  .sp-gauge { width: 190px; padding-top: 8px; margin-top: 10px; }
+  .sp-g-side { display: none; }
+  .sp-g-mid b { font-size: 34px; }
+  .sp-g-mid span { font-size: 13px; }
+  .sp-rings { margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .sp-ring svg { width: 52px; height: 52px; }
+  .sp-ring b { top: 15px; font-size: 16px; }
+  .sp-stats { grid-area: s; display: flex; justify-content: center; gap: 18px; margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+  .sp-stats b { color: var(--navy); }
+}
+
+/* ---------- Highlighted words: a thin marker line, not a block (all pages) ---------- */
+.pf-hero mark, .pf-slogan mark, .biz-hero mark, .about-hero mark { background: linear-gradient(transparent 70%, var(--yellow) 70%, var(--yellow) 92%, transparent 92%); padding: 0 2px; }
+
+/* ---------- Profil ALO page opening on phones (redesign) ---------- */
+@media (max-width: 760px) {
+  .pf-hero { padding: 36px 0 40px; }
+  .pf-hero h1 { font-size: 32px; letter-spacing: -0.02em; line-height: 1.15; }
+  .pf-hero .lead { font-size: 17px; margin: 16px 0 0; text-align: center; }
+  .pf-hero .lead2 { display: none; }   /* the first paragraph already says it; the page explains the rest below */
+  .pf-hero .row { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 22px; }
+  .pf-hero .row .btn { width: 100%; justify-content: center; }
+  .pf-hero .eyebrow { justify-content: center; }
+}
+@media (max-width: 760px) { .pf-hero .eyebrow { display: flex; justify-content: center; } }

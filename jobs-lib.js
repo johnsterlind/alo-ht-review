@@ -93,23 +93,17 @@ function jobDetail(j, opts = {}) {
   return `
   <div class="jd-head">
     ${opts.nav || ""}
-    <div class="jd-title">
-      ${logo(j, "lg")}
-      <div>
-        <h1 class="jd-h">${esc(j.title)}</h1>
-        <div class="jd-co">${esc(j.company)}</div>
-      </div>
-    </div>
-    <div class="jd-facts">
-      <span>${esc(j.city)}</span>
-      <span>${t(j.type)}</span>
-      <span class="${j.pay ? "pay" : ""}">${esc(salaryText(j))}</span>
-      ${j.experience ? `<span>${t(j.experience)}</span>` : ""}
-      ${j.work_mode && j.work_mode !== "Sur site" ? `<span>${t(j.work_mode)}</span>` : ""}
-      ${j.positions > 1 ? `<span class="pay">${j.positions} ${t("postes à pourvoir")}</span>` : ""}
-      <span>${ago(j.days)}</span>
-      ${j.deadline ? `<span>${t("Date limite")} : ${new Date(j.deadline + "T12:00").toLocaleDateString(LANG === "en" ? "en-US" : "fr-FR", { day: "numeric", month: "long" })}</span>` : ""}
-    </div>
+    <!-- Company first, then the title on its own line, the pay, and the facts as tags (no separators to break across lines). -->
+    <div class="jd-co-row">${logo(j)}<div><b class="jd-co">${esc(j.company)}</b><span class="jd-when">${ago(j.days)}</span></div></div>
+    <h1 class="jd-h">${esc(j.title)}</h1>
+    <p class="jd-pay ${j.pay ? "" : "none"}">${esc(salaryText(j))}</p>
+    <ul class="jd-tags">
+      <li>${esc(j.city)}</li><li>${t(j.type)}</li>
+      ${j.experience ? `<li>${t(j.experience)}</li>` : ""}
+      ${j.work_mode && j.work_mode !== "Sur site" ? `<li>${t(j.work_mode)}</li>` : ""}
+      ${j.positions > 1 ? `<li>${j.positions} ${t("postes à pourvoir")}</li>` : ""}
+      ${j.deadline ? `<li>${t("Date limite")} : ${new Date(j.deadline + "T12:00").toLocaleDateString(LANG === "en" ? "en-US" : "fr-FR", { day: "numeric", month: "long" })}</li>` : ""}
+    </ul>
     <div class="jd-actions">
       ${applied
         ? `<span class="btn btn-lg btn-done">${ICON.check}${t("Déjà postulé")}</span>`
